@@ -1,0 +1,15 @@
+import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
+
+const httpLink = createHttpLink({
+  uri: '/graphql', // redirige vers http://localhost:8082/graphql par le proxy Vite
+  credentials: 'include',
+});
+
+export const client = new ApolloClient({
+  link: httpLink,
+  cache: new InMemoryCache(),
+  defaultOptions: {
+    watchQuery: { fetchPolicy: 'network-only' },
+    query: { fetchPolicy: 'network-only' },
+  },
+});
